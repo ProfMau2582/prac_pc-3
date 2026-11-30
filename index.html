@@ -1,0 +1,1034 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Prueba de práctica de integrales</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+    macros: { sen: '\\operatorname{sen}', arcsen: '\\operatorname{arcsen}' } },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjs@11.11.0/lib/browser/math.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Layout: hoja de examen; inicio con dos tarjetas y el avance en el formulario; en la prueba, ejercicios apilados con barra fija de tiempo y puntos */
+:root{
+  --bg:#F5F4FA; --surface:#FFFFFF; --ink:#1E1B34; --muted:#615D79; --line:#DAD6EA; --soft:#EFEBFB;
+  --accent:#5B36C9; --accent-ink:#FFFFFF; --frame:#2F4BB8; --box:#E6DEFB;
+  --ok:#1C7F52; --ok-bg:#E1F3E9; --bad:#BE3A30; --bad-bg:#FBE8E5; --warn:#9A6300; --warn-bg:#FFF2D6;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12101F; --surface:#1B1830; --ink:#ECEAF7; --muted:#A39FBD; --line:#353052; --soft:#25203F;
+  --accent:#9C82F5; --accent-ink:#140F2A; --frame:#7D96F2; --box:#2C2550;
+  --ok:#4CC48A; --ok-bg:#12342A; --bad:#F27C72; --bad-bg:#3B1C1C; --warn:#F2C15C; --warn-bg:#362B12; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#12101F; --surface:#1B1830; --ink:#ECEAF7; --muted:#A39FBD; --line:#353052; --soft:#25203F;
+  --accent:#9C82F5; --accent-ink:#140F2A; --frame:#7D96F2; --box:#2C2550;
+  --ok:#4CC48A; --ok-bg:#12342A; --bad:#F27C72; --bad-bg:#3B1C1C; --warn:#F2C15C; --warn-bg:#362B12; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f-body)}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section[hidden]{display:none!important}
+mjx-container{color:var(--ink)}
+mjx-container[display="true"]{margin:.4em 0!important;overflow-x:auto;overflow-y:hidden;max-width:100%}
+
+.btn{border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 12px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+
+/* Inicio */
+.hero{padding-block:34px 22px;display:grid;gap:12px}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:700;color:var(--accent)}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 .int{font-family:"Times New Roman",serif;font-weight:400;font-style:italic;color:var(--accent)}
+.hero p{margin:0;max-width:62ch;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+.card.main{border:2px solid var(--accent)}
+.card h2{font-size:1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.parts{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.95rem}
+.parts li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.parts b{font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.topics .btn{text-align:left;font-size:.92rem}
+.block{margin-top:30px;display:grid;gap:12px}
+.block h2{font-size:1.2rem}
+.block .sub{margin:0;color:var(--muted);font-size:.95rem}
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.chip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem;min-width:0}
+.chip .f{overflow-x:auto;min-width:0}
+.chip .n{font:700 .8rem var(--f-display);border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.done{border-color:var(--ok)} .chip.done .n{background:var(--ok-bg);color:var(--ok)}
+.covbar{display:flex;align-items:center;gap:12px;font-weight:700}
+.covbar .bar{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.covbar .bar i{display:block;height:100%;background:var(--ok)}
+.hist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.hist li{display:flex;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.92rem;font-variant-numeric:tabular-nums}
+details.form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.form summary{cursor:pointer;font:700 1rem var(--f-display)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:2px 18px;margin-top:10px;font-size:.92rem}
+.fgrid div{overflow-x:auto;min-width:0}
+.fgrid h4{grid-column:1/-1;margin:10px 0 2px;font:700 .82rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+
+/* Barra de la prueba */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.qbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.qbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.qbar h2{font-size:1.05rem}
+.qbar .meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-weight:700}
+.qbar .meta span{color:var(--muted);font-weight:400}
+.qbar .meta b{color:var(--ink)}
+.qlist{display:grid;gap:18px;padding-block:18px 40px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,3vw,24px);display:grid;gap:12px;min-width:0}
+.ex.ok{border-color:var(--ok)}
+.exhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.exhead .lt{font:800 1.1rem var(--f-display);color:var(--accent)}
+.exhead h3{font-size:1.05rem;font-weight:700}
+.exhead .pts{margin-left:auto;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.warn{background:var(--warn-bg);color:var(--warn)}
+.integral{font-size:1.15rem;background:var(--bg);border-radius:12px;padding:6px 12px;overflow-x:auto;min-width:0}
+.answer{display:grid;gap:8px}
+.answer label{font-weight:700;font-size:.92rem}
+.mathin{width:100%;font:400 1.02rem var(--f-mono);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.mathin:focus{border-color:var(--accent);outline:none}
+.mathin:disabled{opacity:.75}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys button{font:600 .82rem var(--f-mono);border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 9px;cursor:pointer;color:var(--ink)}
+.keys button:hover{border-color:var(--accent)}
+.preview{min-height:2.2em;font-size:.95rem;color:var(--muted);overflow-x:auto;min-width:0}
+.preview .pl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-right:8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.msg{border-radius:10px;padding:10px 14px;font-size:.95rem;display:grid;gap:4px}
+.msg:empty{display:none}
+.msg.ok{background:var(--ok-bg);color:var(--ink);border:1px solid var(--ok)}
+.msg.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.msg.warn{background:var(--warn-bg);border:1px solid var(--warn)}
+.msg.info{background:var(--soft);border:1px solid var(--line)}
+.msg b.t{font-family:var(--f-display)}
+.solution{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:4px;min-width:0}
+.solution h4{margin:0 0 4px;font:700 .95rem var(--f-display);color:var(--accent)}
+.solution .st{margin:6px 0 0;color:var(--muted);font-size:.93rem;font-style:italic}
+.solution .sm{overflow-x:auto;min-width:0}
+.final{margin-top:10px;background:var(--box);border:2px solid var(--frame);border-radius:6px;padding:4px 12px;overflow-x:auto;min-width:0}
+.howans{font-size:.86rem;color:var(--muted);margin:0}
+.howans code{font-family:var(--f-mono);background:var(--bg);padding:1px 5px;border-radius:5px}
+.endbar{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+/* Resultado */
+.result{margin-block:24px 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px clamp(16px,4vw,36px);display:grid;gap:16px}
+.result .big{font:800 clamp(2.8rem,9vw,4rem)/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.result p{margin:0}
+.rtable{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.rtable th,.rtable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.rtable td:last-child,.rtable th:last-child{text-align:right}
+.twrap{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<!-- ============ INICIO ============ -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow">Cálculo I · Práctica para la prueba corta</span>
+      <h1>Prueba de práctica de <span class="int">∫</span> integrales</h1>
+      <p>Cada prueba trae ejercicios nuevos de los cuatro temas: integrales directas, sustitución, integración por partes y fracciones parciales. Escribe tu resultado, verifícalo al instante y revisa la solución paso a paso.</p>
+    </div>
+    <div class="cards">
+      <div class="card main">
+        <h2>Prueba corta de práctica</h2>
+        <p>Igual que la prueba real: mismos temas y mismos puntos, con ejercicios distintos cada vez.</p>
+        <ul class="parts">
+          <li>(a) Integrales directas (propiedades) <b>4 pts</b></li>
+          <li>(b) Integración por sustitución <b>6 pts</b></li>
+          <li>(c) Integración por partes <b>6 pts</b></li>
+          <li>Opcional: fracciones parciales <b>sin puntos</b></li>
+        </ul>
+        <label class="check"><input type="checkbox" id="optpf" checked> Incluir el ejercicio opcional</label>
+        <div><button class="btn" id="startQuiz">Empezar una prueba nueva</button></div>
+      </div>
+      <div class="card">
+        <h2>Práctica por tema</h2>
+        <p>Cinco ejercicios seguidos de un solo tema, sin nota. Útil para reforzar lo que más te cuesta.</p>
+        <div class="topics">
+          <button class="btn ghost small" data-topic="dir">Integrales directas</button>
+          <button class="btn ghost small" data-topic="sub">Sustitución</button>
+          <button class="btn ghost small" data-topic="parts">Por partes</button>
+          <button class="btn ghost small" data-topic="pf">Fracciones parciales</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Tu avance en el formulario</h2>
+      <p class="sub">Las integrales directas de cada prueba se eligen entre las fórmulas que menos has practicado, para que con varias pruebas las recorras todas. Una fórmula cuenta cuando resuelves o revisas el ejercicio donde aparece.</p>
+      <div class="covbar"><span id="covtxt">0 de 23</span><div class="bar"><i id="covfill" style="width:0"></i></div></div>
+      <div class="cov" id="cov"></div>
+    </div>
+
+    <div class="block" id="histblock" hidden>
+      <h2>Tus últimas pruebas</h2>
+      <ul class="hist" id="hist"></ul>
+    </div>
+
+    <div class="block">
+      <details class="form" id="formHome"><summary>Formulario (lo pueden usar en la prueba)</summary><div class="fgrid" id="fgridHome"></div></details>
+    </div>
+    <div style="height:40px"></div>
+  </div>
+</section>
+
+<!-- ============ PRUEBA ============ -->
+<section id="quiz" hidden>
+  <div class="qbar"><div class="wrap">
+    <h2 id="qtitle">Prueba de práctica</h2>
+    <div class="meta"><span>Tiempo <b id="timer">0:00</b></span><span>Puntos <b id="qpts">0</b></span><button class="btn small" id="finish">Terminar y ver nota</button></div>
+  </div></div>
+  <div class="wrap">
+    <details class="form" style="margin-top:16px"><summary>Formulario</summary><div class="fgrid" id="fgridQuiz"></div></details>
+    <p class="howans" style="margin-top:12px">Escribe tu resultado con <code>sen(x)</code>, <code>cos(x)</code>, <code>ln|x|</code>, <code>e^(2x)</code>, <code>sqrt(x)</code>, <code>x^(3/2)</code>, <code>arctan(x/2)</code>, <code>log_2(x)</code>. No olvides <code>+ C</code>. Debajo del recuadro verás cómo se interpreta lo que escribes. Cada intento fallido baja el puntaje del ejercicio en 25 % (hasta la mitad), la pista en otro 25 %, y ver la solución antes de acertar lo deja en 0.</p>
+    <div class="qlist" id="qlist"></div>
+    <div class="endbar"><button class="btn ghost" id="quitQuiz">Salir sin guardar</button><button class="btn" id="finish2">Terminar y ver nota</button></div>
+    <div style="height:40px"></div>
+  </div>
+</section>
+
+<!-- ============ RESULTADO ============ -->
+<section id="result" hidden><div class="wrap"><div class="result" id="resbox"></div></div></section>
+
+<script>
+const T = String.raw;
+const $ = s => document.querySelector(s);
+
+/* ================= utilidades ================= */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+class Q {
+  constructor(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); this.n = n / g; this.d = d / g; }
+  static of(v) { return v instanceof Q ? v : new Q(v, 1); }
+  add(o) { o = Q.of(o); return new Q(this.n * o.d + o.n * this.d, this.d * o.d); }
+  mul(o) { o = Q.of(o); return new Q(this.n * o.n, this.d * o.d); }
+  div(o) { o = Q.of(o); return new Q(this.n * o.d, this.d * o.n); }
+  neg() { return new Q(-this.n, this.d); }
+  abs() { return new Q(Math.abs(this.n), this.d); }
+  isZero() { return this.n === 0; }
+  isOne() { return this.n === 1 && this.d === 1; }
+  tex() { return this.d === 1 ? String(Math.abs(this.n)) : T`\frac{${Math.abs(this.n)}}{${this.d}}`; }
+  ex() { return `(${this.n}/${this.d})`; }
+}
+const N = n => (n < 0 ? '-' : '') + Math.abs(n);
+/* coeficiente al inicio de una expresión: '' para 1, '-' para -1 */
+const cT = q => { q = Q.of(q); if (q.isOne()) return ''; if (q.n === -1 && q.d === 1) return '-'; return (q.n < 0 ? '-' : '') + q.tex(); };
+/* término con signo: coeficiente racional por un cuerpo en TeX */
+function term(q, body) {
+  q = Q.of(q); if (q.isZero()) return '';
+  const s = q.n < 0 ? '-' : '', a = q.abs();
+  if (!body) return s + a.tex();
+  if (a.isOne()) return s + body;
+  if (body.startsWith('\\frac{1}{') && a.d === 1) return s + '\\frac{' + a.n + '}{' + body.slice(9);
+  if (/^[\d\\]/.test(body) && !/^\\(sen|cos|tan|sec|csc|cot|ln|arctan|arcsen|sqrt|log|left)/.test(body)) return s + a.tex() + '\\cdot ' + body;
+  return s + a.tex() + body;
+}
+const mulT = (q, body) => { q = Q.of(q); if (q.isOne()) return body; if (q.n === -1 && q.d === 1) return '-' + body; return cT(q) + '\\cdot ' + body; };
+function join(arr) {
+  let out = '';
+  arr.filter(Boolean).forEach((t, i) => { if (i === 0) out += t; else out += t.startsWith('-') ? ' - ' + t.slice(1) : ' + ' + t; });
+  return out || '0';
+}
+const xp = i => i === 0 ? '' : i === 1 ? 'x' : `x^{${i}}`;
+const polyTex = P => join(P.map((c, i) => [c, i]).reverse().map(([c, i]) => term(c, xp(i))));
+const nTerms = P => P.filter(c => !c.isZero()).length;
+const par = P => nTerms(P) > 1 ? T`\left(${polyTex(P)}\right)` : polyTex(P);
+const polyEx = P => P.map((c, i) => `${c.ex()}*x^${i}`).join('+') || '0';
+const der = P => P.slice(1).map((c, i) => c.mul(i + 1));
+const scale = (P, q) => P.map(c => c.mul(q));
+const addP = (A, B) => { const n = Math.max(A.length, B.length), R = []; for (let i = 0; i < n; i++) R.push((A[i] || new Q(0)).add(B[i] || new Q(0))); return R; };
+const mulP = (A, B) => { const R = Array(A.length + B.length - 1).fill(0).map(() => new Q(0)); A.forEach((a, i) => B.forEach((b, j) => { R[i + j] = R[i + j].add(a.mul(b)); })); return R; };
+const QP = arr => arr.map(v => new Q(v));
+const bin = (n, b) => `${xp(n)}${b < 0 ? '-' : '+'}${Math.abs(b)}`;
+const NZ7 = [-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7];
+const fracDm = d => d < 0 ? T`-\frac{dm}{${-d}}` : T`\frac{dm}{${d}}`;
+const kk = k => k === 1 ? '' : String(k);
+
+/* ================= formulario: integrales directas ================= */
+const mag = (a, body) => a === 1 ? body : (/^[0-9]/.test(body) ? T`${a}\cdot ${body}` : `${a}${body}`);
+const CL = [2, 3, 4, 5, 6, 7, -2, -3, -4, -5, 1, -1];
+function simple(body, raw, res, g, opt = {}) {
+  const c = opt.c != null ? opt.c : pick(CL);
+  return { c, q: opt.q || (a => mag(a, body)), i1: opt.i1 != null ? opt.i1 : body, raw, res, g };
+}
+const powBody = m => {
+  if (m.d === 1 && m.n === -1) return T`\frac{1}{x}`;
+  if (m.d === 1 && m.n < 0) return T`\frac{1}{x^{${-m.n}}}`;
+  if (m.n === 1 && m.d === 2) return T`\sqrt{x}`;
+  return m.d === 1 ? `x^{${m.n}}` : `x^{${m.n}/${m.d}}`;
+};
+const FORMS = {
+  k: { lab: T`\int k\,dx=kx+C`, mk: () => ({ c: pick([2, 3, 4, 5, 6, 7, 8, -2, -3, -5]), q: a => `${a}`, i1: '', raw: 'x', res: [[1, 'x', 'x']], g: '1' }) },
+  pow: { lab: T`\int x^{n}\,dx=\frac{x^{n+1}}{n+1}+C`, mk() {
+    const V = pick([
+      () => { const n = rnd(2, 5); return { n: new Q(n), d: a => mag(a, `x^{${n}}`), i1: `x^{${n}}` }; },
+      () => { const m = rnd(2, 4); return { n: new Q(-m), d: a => T`\frac{${a}}{x^{${m}}}`, i1: `x^{-${m}}` }; },
+      () => ({ n: new Q(1, 2), d: a => mag(a, T`\sqrt{x}`), i1: 'x^{1/2}' }),
+      () => ({ n: new Q(-1, 2), d: a => T`\frac{${a}}{\sqrt{x}}`, i1: 'x^{-1/2}' }),
+      () => ({ n: new Q(1, 3), d: a => mag(a, T`\sqrt[3]{x}`), i1: 'x^{1/3}' }),
+      () => ({ n: new Q(2, 3), d: a => mag(a, T`\sqrt[3]{x^{2}}`), i1: 'x^{2/3}' }),
+      () => ({ n: new Q(3, 2), d: a => mag(a, T`x\sqrt{x}`), i1: 'x^{3/2}' })
+    ])();
+    const m = V.n.add(1), k = pick([1, 2, 3, -1, -2]), c = k * Math.abs(m.n);
+    const mt = m.d === 1 ? `${m.n}` : `${m.n}/${m.d}`;
+    const raw = m.d === 1 ? T`\frac{x^{${mt}}}{${m.n}}` : T`\frac{x^{${mt}}}{\frac{${m.n}}{${m.d}}}`;
+    return { c, q: V.d, i1: V.i1, raw, res: [[new Q(1).div(m), powBody(m), `x^(${m.n}/${m.d})`]], g: `x^(${V.n.n}/${V.n.d})` };
+  } },
+  inv: { lab: T`\int \frac{1}{x}\,dx=\ln|x|+C`, mk: () => simple(T`\frac{1}{x}`, T`\ln|x|`, [[1, T`\ln|x|`, 'log(abs(x))']], '1/x', { q: a => T`\frac{${a}}{x}` }) },
+  ax: { lab: T`\int a^{x}\,dx=\frac{a^{x}}{\ln(a)}+C`, mk() { const b = pick([2, 3, 5, 10]); const raw = T`\frac{${b}^{x}}{\ln(${b})}`; return simple(`${b}^{x}`, raw, [[1, raw, `${b}^x/log(${b})`]], `${b}^x`); } },
+  ex: { lab: T`\int e^{x}\,dx=e^{x}+C`, mk: () => simple('e^{x}', 'e^{x}', [[1, 'e^{x}', 'exp(x)']], 'exp(x)') },
+  ln: { lab: T`\int \ln(x)\,dx=x\ln(x)-x+C`, mk: () => simple(T`\ln(x)`, T`x\ln(x)-x`, [[1, T`x\ln(x)`, 'x*log(x)'], [-1, 'x', 'x']], 'log(x)') },
+  sen: { lab: T`\int \sen(x)\,dx=-\cos(x)+C`, mk: () => simple(T`\sen(x)`, T`-\cos(x)`, [[-1, T`\cos(x)`, 'cos(x)']], 'sin(x)') },
+  cos: { lab: T`\int \cos(x)\,dx=\sen(x)+C`, mk: () => simple(T`\cos(x)`, T`\sen(x)`, [[1, T`\sen(x)`, 'sin(x)']], 'cos(x)') },
+  tan: { lab: T`\int \tan(x)\,dx=-\ln|\cos(x)|+C`, mk: () => simple(T`\tan(x)`, T`-\ln|\cos(x)|`, [[-1, T`\ln|\cos(x)|`, 'log(abs(cos(x)))']], 'tan(x)') },
+  cot: { lab: T`\int \cot(x)\,dx=\ln|\sen(x)|+C`, mk: () => simple(T`\cot(x)`, T`\ln|\sen(x)|`, [[1, T`\ln|\sen(x)|`, 'log(abs(sin(x)))']], 'cot(x)') },
+  loga: { lab: T`\int \log_{a}(x)\,dx=\frac{x\ln(x)-x}{\ln(a)}+C`, mk() { const b = pick([2, 3, 5, 10]); const raw = T`\frac{x\ln(x)-x}{\ln(${b})}`; return simple(T`\log_{${b}}(x)`, raw, [[1, raw, `(x*log(x)-x)/log(${b})`]], `log(x)/log(${b})`); } },
+  sec: { lab: T`\int \sec(x)\,dx=\ln|\sec(x)+\tan(x)|+C`, mk: () => simple(T`\sec(x)`, T`\ln|\sec(x)+\tan(x)|`, [[1, T`\ln|\sec(x)+\tan(x)|`, 'log(abs(sec(x)+tan(x)))']], 'sec(x)') },
+  csc: { lab: T`\int \csc(x)\,dx=\ln|\csc(x)-\cot(x)|+C`, mk: () => simple(T`\csc(x)`, T`\ln|\csc(x)-\cot(x)|`, [[1, T`\ln|\csc(x)-\cot(x)|`, 'log(abs(csc(x)-cot(x)))']], 'csc(x)') },
+  sec2: { lab: T`\int \sec^{2}(x)\,dx=\tan(x)+C`, mk: () => simple(T`\sec^{2}(x)`, T`\tan(x)`, [[1, T`\tan(x)`, 'tan(x)']], 'sec(x)^2') },
+  csc2: { lab: T`\int \csc^{2}(x)\,dx=-\cot(x)+C`, mk: () => simple(T`\csc^{2}(x)`, T`-\cot(x)`, [[-1, T`\cot(x)`, 'cot(x)']], 'csc(x)^2') },
+  tan2: { lab: T`\int \tan^{2}(x)\,dx=\tan(x)-x+C`, mk: () => simple(T`\tan^{2}(x)`, T`\tan(x)-x`, [[1, T`\tan(x)`, 'tan(x)'], [-1, 'x', 'x']], 'tan(x)^2') },
+  cot2: { lab: T`\int \cot^{2}(x)\,dx=-\cot(x)-x+C`, mk: () => simple(T`\cot^{2}(x)`, T`-\cot(x)-x`, [[-1, T`\cot(x)`, 'cot(x)'], [-1, 'x', 'x']], 'cot(x)^2') },
+  sectan: { lab: T`\int \sec(x)\tan(x)\,dx=\sec(x)+C`, mk: () => simple(T`\sec(x)\tan(x)`, T`\sec(x)`, [[1, T`\sec(x)`, 'sec(x)']], 'sec(x)*tan(x)') },
+  csccot: { lab: T`\int \csc(x)\cot(x)\,dx=-\csc(x)+C`, mk: () => simple(T`\csc(x)\cot(x)`, T`-\csc(x)`, [[-1, T`\csc(x)`, 'csc(x)']], 'csc(x)*cot(x)') },
+  atan: { lab: T`\int \frac{1}{x^{2}+a^{2}}\,dx=\frac{1}{a}\arctan\left(\frac{x}{a}\right)+C`, mk() {
+    const a = rnd(2, 5), body = T`\frac{1}{x^{2}+${a * a}}`;
+    return simple(body, T`\frac{1}{${a}}\arctan\left(\frac{x}{${a}}\right)`, [[new Q(1, a), T`\arctan\left(\frac{x}{${a}}\right)`, `atan(x/${a})`]], `1/(x^2+${a * a})`,
+      { c: a * pick([1, 2, 3, -1, -2]), q: A => T`\frac{${A}}{x^{2}+${a * a}}` });
+  } },
+  asin: { lab: T`\int \frac{1}{\sqrt{a^{2}-x^{2}}}\,dx=\arcsen\left(\frac{x}{a}\right)+C`, mk() {
+    const a = rnd(2, 5), raw = T`\arcsen\left(\frac{x}{${a}}\right)`;
+    return simple(T`\frac{1}{\sqrt{${a * a}-x^{2}}}`, raw, [[1, raw, `asin(x/${a})`]], `1/sqrt(${a * a}-x^2)`, { q: A => T`\frac{${A}}{\sqrt{${a * a}-x^{2}}}` });
+  } },
+  sec3: { lab: T`\int \sec^{3}(x)\,dx=\tfrac{1}{2}\sec(x)\tan(x)+\tfrac{1}{2}\ln|\sec(x)+\tan(x)|+C`, mk: () => simple(T`\sec^{3}(x)`,
+    T`\frac{1}{2}\sec(x)\tan(x)+\frac{1}{2}\ln|\sec(x)+\tan(x)|`,
+    [[new Q(1, 2), T`\sec(x)\tan(x)`, 'sec(x)*tan(x)'], [new Q(1, 2), T`\ln|\sec(x)+\tan(x)|`, 'log(abs(sec(x)+tan(x)))']], 'sec(x)^3', { c: pick([2, 4, 6, -2, -4]) }) },
+  csc3: { lab: T`\int \csc^{3}(x)\,dx=-\tfrac{1}{2}\csc(x)\cot(x)+\tfrac{1}{2}\ln|\csc(x)-\cot(x)|+C`, mk: () => simple(T`\csc^{3}(x)`,
+    T`-\frac{1}{2}\csc(x)\cot(x)+\frac{1}{2}\ln|\csc(x)-\cot(x)|`,
+    [[new Q(-1, 2), T`\csc(x)\cot(x)`, 'csc(x)*cot(x)'], [new Q(1, 2), T`\ln|\csc(x)-\cot(x)|`, 'log(abs(csc(x)-cot(x)))']], 'csc(x)^3', { c: pick([2, 4, 6, -2, -4]) }) }
+};
+const FIDS = Object.keys(FORMS);
+const RULES = [T`\int k\cdot f(x)\,dx=k\int f(x)\,dx`, T`\int\left[f(x)\pm g(x)\right]dx=\int f(x)\,dx\pm\int g(x)\,dx`,
+  T`\int\left[f(x)\right]^{n}f'(x)\,dx=\frac{\left[f(x)\right]^{n+1}}{n+1}+C`, T`\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C`, T`\int u\,dv=uv-\int v\,du`];
+
+/* ================= almacenamiento ================= */
+let store = { cov: {}, hist: { sub: [], parts: [], pf: [] }, quizzes: [] };
+try { const s = JSON.parse(localStorage.getItem('int-practice') || 'null'); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem('int-practice', JSON.stringify(store)); } catch (e) {} };
+
+function pickFormulas(n, avoid = new Set()) {
+  const ids = FIDS.filter(i => i !== 'pow' && !avoid.has(i));
+  return ids.map(i => ({ i, c: (store.cov[i] || 0) + (avoid.has(i) ? 99 : 0), r: Math.random() })).sort((a, b) => a.c - b.c || a.r - b.r).slice(0, n).map(o => o.i);
+}
+function pickTemplate(kind, ids) {
+  const h = store.hist[kind] || (store.hist[kind] = []);
+  const recent = h.slice(-Math.max(1, ids.length - 2));
+  const free = ids.filter(i => !recent.includes(i));
+  const id = pick(free.length ? free : ids);
+  h.push(id); if (h.length > 20) h.shift();
+  return id;
+}
+
+/* ================= (a) integrales directas ================= */
+function genDirect(nOthers, avoid) {
+  const ids = ['pow', ...pickFormulas(nOthers, avoid)];
+  ids.forEach(i => avoid && avoid.add(i));
+  const Ts = shuffle(ids).map(id => ({ id, ...FORMS[id].mk() }));
+  const sg = c => c < 0 ? '-' : '';
+  const integrand = join(Ts.map(t => sg(t.c) + t.q(Math.abs(t.c))));
+  const wrap = r => (r.startsWith('-') || /[+-]/.test(r.replace(/\|[^|]*\|/g, '').slice(1))) ? T`\left[${r}\right]` : r;
+  const s1 = join(Ts.map(t => { const a = Math.abs(t.c); return sg(t.c) + (a === 1 ? '' : a) + T`\int ${t.i1}${t.i1 ? '' : ''}\,dx`; }));
+  const s2 = join(Ts.map(t => { const a = Math.abs(t.c); return sg(t.c) + (a === 1 ? (t.c < 0 ? wrap(t.raw) : t.raw) : T`${a}\cdot ${wrap(t.raw)}`); }));
+  const comb = new Map();
+  Ts.forEach(t => t.res.forEach(([k, tex, ex]) => { const v = Q.of(k).mul(t.c); const o = comb.get(tex); if (o) o.k = o.k.add(v); else comb.set(tex, { k: v, ex }); }));
+  const fin = [...comb.entries()].filter(([, o]) => !o.k.isZero());
+  const ans = join(fin.map(([tex, o]) => term(o.k, tex)));
+  return {
+    kind: 'dir', ids, tex: T`\int\left(${integrand}\right)dx`,
+    f: Ts.map(t => `(${t.c})*(${t.g})`).join('+'),
+    F: fin.map(([, o]) => `${o.k.ex()}*(${o.ex})`).join('+') || '0',
+    steps: [
+      { t: 'Se separa la integral y se sacan las constantes', m: '=' + s1 },
+      { t: 'Se aplica la fórmula del formulario a cada integral', m: '=' + s2 + '+C' },
+      { t: 'Se simplifica', m: '=' + ans + '+C' }],
+    ans, hint: T`Separa en varias integrales y saca las constantes: \(${s1}\). Luego usa una fórmula del formulario para cada una.`,
+    hintM: s1
+  };
+}
+
+/* ================= (b) sustitución ================= */
+const SUBS = {
+  pow() {
+    const n = rnd(2, 4), b = pick(NZ7), p = rnd(2, 6), k = pick([1, 1, 2, 3, 4, 5, 6]);
+    const inner = bin(n, b), ie = `(x^${n}+(${b}))`, R = new Q(k, n * (p + 1)), Kn = new Q(k, n);
+    const ans = T`${cT(R)}\left(${inner}\right)^{${p + 1}}`;
+    return { tex: T`\int ${kk(k)}${xp(n - 1)}\left(${inner}\right)^{${p}}\,dx`, f: `${k}*x^${n - 1}*${ie}^${p}`, F: `${R.ex()}*${ie}^${p + 1}`, ans,
+      hint: T`Prueba con la sustitución \(m=${inner}\).`,
+      steps: [
+        { t: 'Se aplica sustitución', m: T`m=${inner}\;\Rightarrow\; dm=${n}${xp(n - 1)}\,dx\;\Rightarrow\; ${xp(n - 1)}\,dx=\frac{dm}{${n}}` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int m^{${p}}\cdot\frac{dm}{${n}}=${cT(Kn)}\int m^{${p}}\,dm` },
+        { t: 'Se integra con la regla de la potencia', m: T`=${mulT(Kn, T`\frac{m^{${p + 1}}}{${p + 1}}`)}+C=${cT(R)}m^{${p + 1}}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  back() {
+    const n = pick([2, 3]), p = rnd(2, 4), b = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
+    const inner = bin(n, b), ie = `(x^${n}+(${b}))`, A = new Q(1, n * (p + 2)), B = new Q(-b, n * (p + 1));
+    const mb = b > 0 ? `m-${b}` : `m+${-b}`, sg = b > 0 ? '-' : '+', ab = Math.abs(b);
+    const ans = join([term(A, T`\left(${inner}\right)^{${p + 2}}`), term(B, T`\left(${inner}\right)^{${p + 1}}`)]);
+    return { tex: T`\int\left(${inner}\right)^{${p}}\cdot ${xp(2 * n - 1)}\,dx`, f: `${ie}^${p}*x^${2 * n - 1}`, F: `${A.ex()}*${ie}^${p + 2}+${B.ex()}*${ie}^${p + 1}`, ans,
+      hint: T`Escribe \(${xp(2 * n - 1)}=${xp(n)}\cdot ${xp(n - 1)}\) y usa \(m=${inner}\). Vas a necesitar despejar \(${xp(n)}\) en términos de \(m\).`,
+      steps: [
+        { t: T`Se reescribe \(${xp(2 * n - 1)}=${xp(n)}\cdot ${xp(n - 1)}\) para preparar la sustitución`, m: T`=\int\left(${inner}\right)^{${p}}\cdot ${xp(n)}\cdot ${xp(n - 1)}\,dx` },
+        { t: 'Se aplica sustitución', m: T`m=${inner}\;\Rightarrow\; ${xp(n)}=${mb}` },
+        { m: T`\Rightarrow\; dm=${n}${xp(n - 1)}\,dx\;\Rightarrow\; ${xp(n - 1)}\,dx=\frac{dm}{${n}}` },
+        { t: 'Se aplica la sustitución', m: T`=\int m^{${p}}\cdot\left(${mb}\right)\cdot\frac{dm}{${n}}=\frac{1}{${n}}\int\left(m^{${p + 1}}${sg}${ab}m^{${p}}\right)dm` },
+        { t: 'Se integra cada término', m: T`=\frac{1}{${n}}\left[\frac{m^{${p + 2}}}{${p + 2}}${sg}\frac{${ab}m^{${p + 1}}}{${p + 1}}\right]+C=${join([term(A, `m^{${p + 2}}`), term(B, `m^{${p + 1}}`)])}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  ln() {
+    const a = pick([1, 1, 2, 3]), bq = rnd(-4, 4), c0 = pick(NZ7), k = pick([1, 1, 2, 3, 5]);
+    const den = QP([c0, bq, a]), dv = QP([bq, 2 * a]), num = scale(dv, k);
+    const ans = T`${cT(k)}\ln\left|${polyTex(den)}\right|`;
+    const steps = [{ t: 'El numerador está relacionado con la derivada del denominador: se aplica sustitución', m: T`m=${polyTex(den)}\;\Rightarrow\; dm=${par(dv)}\,dx` }];
+    if (k !== 1) steps.push({ t: T`El numerador es \(${k}\) veces esa derivada`, m: T`${polyTex(num)}=${k}${par(dv)}` });
+    steps.push({ t: 'Se escribe la integral en términos de m', m: T`=${cT(k)}\int\frac{dm}{m}=${cT(k)}\ln|m|+C` }, { t: 'Se vuelve a la variable original', m: T`=${ans}+C` });
+    return { tex: T`\int\frac{${polyTex(num)}}{${polyTex(den)}}\,dx`, f: `(${polyEx(num)})/(${polyEx(den)})`, F: `${k}*log(abs(${polyEx(den)}))`, ans, guard: polyEx(den),
+      hint: T`Deriva el denominador y compáralo con el numerador. Prueba con \(m=${polyTex(den)}\).`, steps };
+  },
+  lnexp() {
+    const b = rnd(1, 6), k = pick([1, 2, 3, 4]), a = pick([1, 1, 2]);
+    const ea = a === 1 ? 'e^{x}' : 'e^{2x}', R = new Q(k, a);
+    const ans = T`${cT(R)}\ln\left|${ea}+${b}\right|`;
+    return { tex: T`\int\frac{${kk(k)}${ea}}{${ea}+${b}}\,dx`, f: `${k}*exp(${a}*x)/(exp(${a}*x)+${b})`, F: `${R.ex()}*log(exp(${a}*x)+${b})`, ans,
+      hint: T`Prueba con \(m=${ea}+${b}\).`,
+      steps: [
+        { t: 'Se aplica sustitución', m: T`m=${ea}+${b}\;\Rightarrow\; dm=${a === 1 ? '' : 2}${ea}\,dx${a === 1 ? '' : T`\;\Rightarrow\; ${ea}\,dx=\frac{dm}{2}`}` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${cT(R)}\int\frac{dm}{m}=${cT(R)}\ln|m|+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  exp() {
+    const n = pick([2, 3]), a = pick([1, 2, 3, -1, -2]), k = pick([1, 2, 3, 4, 6]);
+    const ax = `${cT(a)}x^{${n}}`, R = new Q(k, a * n);
+    const ans = T`${cT(R)}e^{${ax}}`;
+    return { tex: T`\int ${kk(k)}${xp(n - 1)}e^{${ax}}\,dx`, f: `${k}*x^${n - 1}*exp(${a}*x^${n})`, F: `${R.ex()}*exp(${a}*x^${n})`, ans,
+      hint: T`Prueba con la sustitución \(m=${ax}\) (el exponente).`,
+      steps: [
+        { t: 'Se aplica sustitución', m: T`m=${ax}\;\Rightarrow\; dm=${a * n}${xp(n - 1)}\,dx\;\Rightarrow\; ${xp(n - 1)}\,dx=${fracDm(a * n)}` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${cT(R)}\int e^{m}\,dm=${cT(R)}e^{m}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  trigc() {
+    const n = pick([2, 3]), a = pick([1, 2, 3]), k = pick([1, 2, 3, 4, 6]), isCos = Math.random() < 0.5;
+    const arg = `${kk(a)}x^{${n}}`, R = new Q(k, a * n), fnm = isCos ? '\\cos' : '\\sen';
+    const res = isCos ? term(R, T`\sen\left(${arg}\right)`) : term(R.neg(), T`\cos\left(${arg}\right)`);
+    const resm = isCos ? term(R, T`\sen(m)`) : term(R.neg(), T`\cos(m)`);
+    return { tex: T`\int ${kk(k)}${xp(n - 1)}${fnm}\left(${arg}\right)\,dx`, f: `${k}*x^${n - 1}*${isCos ? 'cos' : 'sin'}(${a}*x^${n})`,
+      F: isCos ? `${R.ex()}*sin(${a}*x^${n})` : `-${R.ex()}*cos(${a}*x^${n})`, ans: res,
+      hint: T`Prueba con la sustitución \(m=${arg}\) (el argumento de la función trigonométrica).`,
+      steps: [
+        { t: 'Se aplica sustitución', m: T`m=${arg}\;\Rightarrow\; dm=${a * n}${xp(n - 1)}\,dx\;\Rightarrow\; ${xp(n - 1)}\,dx=\frac{dm}{${a * n}}` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${cT(R)}\int ${fnm}(m)\,dm=${resm}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${res}+C` }] };
+  },
+  trigpow() {
+    const v = rnd(0, 3), p = rnd(2, 5), k = pick([1, 2, 3, 4, 5]), R = new Q(k, p + 1);
+    if (v === 0) { const ans = term(R, T`\sen^{${p + 1}}(x)`);
+      return { tex: T`\int ${kk(k)}\sen^{${p}}(x)\cos(x)\,dx`, f: `${k}*sin(x)^${p}*cos(x)`, F: `${R.ex()}*sin(x)^${p + 1}`, ans, hint: T`Prueba con \(m=\sen(x)\).`,
+        steps: [{ t: 'Se aplica sustitución', m: T`m=\sen(x)\;\Rightarrow\; dm=\cos(x)\,dx` },
+          { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int m^{${p}}\,dm=${cT(R)}m^{${p + 1}}+C` },
+          { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] }; }
+    if (v === 1) { const ans = term(R.neg(), T`\cos^{${p + 1}}(x)`);
+      return { tex: T`\int ${kk(k)}\cos^{${p}}(x)\sen(x)\,dx`, f: `${k}*cos(x)^${p}*sin(x)`, F: `-${R.ex()}*cos(x)^${p + 1}`, ans, hint: T`Prueba con \(m=\cos(x)\). Cuidado con el signo de \(dm\).`,
+        steps: [{ t: 'Se aplica sustitución', m: T`m=\cos(x)\;\Rightarrow\; dm=-\sen(x)\,dx\;\Rightarrow\;\sen(x)\,dx=-dm` },
+          { t: 'Se escribe la integral en términos de m', m: T`=-${kk(k)}\int m^{${p}}\,dm=${term(R.neg(), `m^{${p + 1}}`)}+C` },
+          { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] }; }
+    if (v === 2) { const ans = term(R, T`\tan^{${p + 1}}(x)`);
+      return { tex: T`\int ${kk(k)}\tan^{${p}}(x)\sec^{2}(x)\,dx`, f: `${k}*tan(x)^${p}*sec(x)^2`, F: `${R.ex()}*tan(x)^${p + 1}`, ans, hint: T`Prueba con \(m=\tan(x)\): su derivada está en la integral.`,
+        steps: [{ t: 'Se aplica sustitución', m: T`m=\tan(x)\;\Rightarrow\; dm=\sec^{2}(x)\,dx` },
+          { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int m^{${p}}\,dm=${cT(R)}m^{${p + 1}}+C` },
+          { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] }; }
+    const ans = T`${kk(k)}e^{\sen(x)}`;
+    return { tex: T`\int ${kk(k)}\cos(x)\,e^{\sen(x)}\,dx`, f: `${k}*cos(x)*exp(sin(x))`, F: `${k}*exp(sin(x))`, ans, hint: T`Prueba con \(m=\sen(x)\), el exponente.`,
+      steps: [{ t: 'Se aplica sustitución', m: T`m=\sen(x)\;\Rightarrow\; dm=\cos(x)\,dx` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int e^{m}\,dm=${kk(k)}e^{m}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  lnpow() {
+    const k = pick([1, 2, 3, 4, 6]);
+    if (Math.random() < 0.7) {
+      const p = rnd(2, 5), R = new Q(k, p + 1), ans = term(R, T`\left(\ln(x)\right)^{${p + 1}}`);
+      return { tex: T`\int\frac{${kk(k)}\left(\ln(x)\right)^{${p}}}{x}\,dx`, f: `${k}*log(x)^${p}/x`, F: `${R.ex()}*log(x)^${p + 1}`, ans, L: 1.2, R: 3,
+        hint: T`Prueba con \(m=\ln(x)\): su derivada es \(\frac{1}{x}\).`,
+        steps: [{ t: 'Se aplica sustitución', m: T`m=\ln(x)\;\Rightarrow\; dm=\frac{1}{x}\,dx` },
+          { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int m^{${p}}\,dm=${cT(R)}m^{${p + 1}}+C` },
+          { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+    }
+    const ans = T`${kk(k)}\ln\left|\ln(x)\right|`;
+    return { tex: T`\int\frac{${k}}{x\ln(x)}\,dx`, f: `${k}/(x*log(x))`, F: `${k}*log(abs(log(x)))`, ans, L: 1.5, R: 3,
+      hint: T`Prueba con \(m=\ln(x)\).`,
+      steps: [{ t: 'Se aplica sustitución', m: T`m=\ln(x)\;\Rightarrow\; dm=\frac{1}{x}\,dx` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int\frac{1}{m}\,dm=${kk(k)}\ln|m|+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  sqrt() {
+    const b = rnd(1, 9), k = pick([1, 2, 3, 6]), inner = `x^{2}+${b}`, ie = `(x^2+${b})`;
+    if (Math.random() < 0.5) {
+      const R = new Q(k, 3), K2 = new Q(k, 2), ans = term(R, T`\left(${inner}\right)^{3/2}`);
+      return { tex: T`\int ${kk(k)}x\sqrt{${inner}}\,dx`, f: `${k}*x*sqrt(${ie})`, F: `${R.ex()}*${ie}^(3/2)`, ans, hint: T`Prueba con \(m=${inner}\) y escribe la raíz como potencia.`,
+        steps: [{ t: 'Se aplica sustitución', m: T`m=${inner}\;\Rightarrow\; dm=2x\,dx\;\Rightarrow\; x\,dx=\frac{dm}{2}` },
+          { t: 'Se escribe la raíz como potencia', m: T`=${kk(k)}\int m^{1/2}\cdot\frac{dm}{2}=${cT(K2)}\int m^{1/2}\,dm` },
+          { t: 'Se integra con la regla de la potencia', m: T`=${mulT(K2, T`\frac{m^{3/2}}{\frac{3}{2}}`)}+C=${cT(R)}m^{3/2}+C` },
+          { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+    }
+    const K2 = new Q(k, 2), ans = T`${kk(k)}\sqrt{${inner}}`;
+    return { tex: T`\int\frac{${kk(k)}x}{\sqrt{${inner}}}\,dx`, f: `${k}*x/sqrt(${ie})`, F: `${k}*sqrt(${ie})`, ans, hint: T`Prueba con \(m=${inner}\) y escribe \(\frac{1}{\sqrt{m}}=m^{-1/2}\).`,
+      steps: [{ t: 'Se aplica sustitución', m: T`m=${inner}\;\Rightarrow\; dm=2x\,dx\;\Rightarrow\; x\,dx=\frac{dm}{2}` },
+        { t: 'Se escribe la raíz como potencia', m: T`=${kk(k)}\int m^{-1/2}\cdot\frac{dm}{2}=${cT(K2)}\int m^{-1/2}\,dm` },
+        { t: 'Se integra con la regla de la potencia', m: T`=${mulT(K2, T`\frac{m^{1/2}}{\frac{1}{2}}`)}+C=${kk(k)}\sqrt{m}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  },
+  lin() {
+    const k = pick([1, 1, 2, 3]);
+    if (Math.random() < 0.5) {
+      const b = rnd(1, 6), A = new Q(2 * k, 5), B = new Q(-2 * k * b, 3), xb = `x+${b}`;
+      const ans = join([term(A, T`\left(${xb}\right)^{5/2}`), term(B, T`\left(${xb}\right)^{3/2}`)]);
+      return { tex: T`\int ${kk(k)}x\sqrt{${xb}}\,dx`, f: `${k}*x*sqrt(x+${b})`, F: `${A.ex()}*(x+${b})^(5/2)+${B.ex()}*(x+${b})^(3/2)`, ans,
+        hint: T`Prueba con \(m=${xb}\) y despeja \(x=m-${b}\).`,
+        steps: [{ t: 'Se aplica sustitución', m: T`m=${xb}\;\Rightarrow\; x=m-${b}\;\Rightarrow\; dm=dx` },
+          { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int\left(m-${b}\right)m^{1/2}\,dm=${kk(k)}\int\left(m^{3/2}-${b}m^{1/2}\right)dm` },
+          { t: 'Se integra cada término', m: T`=${kk(k)}\left[\frac{m^{5/2}}{\frac{5}{2}}-\frac{${b}m^{3/2}}{\frac{3}{2}}\right]+C=${join([term(A, 'm^{5/2}'), term(B, 'm^{3/2}')])}+C` },
+          { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+    }
+    const b = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]), p = rnd(3, 5), xb = b > 0 ? `x+${b}` : `x-${-b}`;
+    const A = new Q(k, p + 2), B = new Q(-k * b, p + 1), mb = b > 0 ? `m-${b}` : `m+${-b}`;
+    const ans = join([term(A, T`\left(${xb}\right)^{${p + 2}}`), term(B, T`\left(${xb}\right)^{${p + 1}}`)]);
+    return { tex: T`\int ${kk(k)}x\left(${xb}\right)^{${p}}\,dx`, f: `${k}*x*(x+(${b}))^${p}`, F: `${A.ex()}*(x+(${b}))^${p + 2}+${B.ex()}*(x+(${b}))^${p + 1}`, ans,
+      hint: T`Prueba con \(m=${xb}\) y despeja \(x=${mb}\).`,
+      steps: [{ t: 'Se aplica sustitución', m: T`m=${xb}\;\Rightarrow\; x=${mb}\;\Rightarrow\; dm=dx` },
+        { t: 'Se escribe la integral en términos de m', m: T`=${kk(k)}\int\left(${mb}\right)m^{${p}}\,dm=${kk(k)}\int\left(m^{${p + 1}}${b > 0 ? '-' : '+'}${Math.abs(b)}m^{${p}}\right)dm` },
+        { t: 'Se integra cada término', m: T`=${join([term(A, `m^{${p + 2}}`), term(B, `m^{${p + 1}}`)])}+C` },
+        { t: 'Se vuelve a la variable original', m: T`=${ans}+C` }] };
+  }
+};
+
+/* ================= (c) por partes ================= */
+const kxT = k => k === 1 ? 'x' : k === -1 ? '-x' : `${k}x`;
+const fnT = (f, k) => f === 'exp' ? `e^{${kxT(k)}}` : f === 'sin' ? T`\sen(${kxT(k)})` : T`\cos(${kxT(k)})`;
+const fnE = (f, k) => f === 'exp' ? `exp(${k}*x)` : `${f}(${k}*x)`;
+const AD = (f, s, k) => f === 'exp' ? { f: 'exp', s: s.div(k) } : f === 'sin' ? { f: 'cos', s: s.neg().div(k) } : { f: 'sin', s: s.div(k) };
+function termPF(P, f, k) {
+  const nz = P.map((c, i) => [c, i]).filter(([c]) => !c.isZero());
+  if (!nz.length) return '';
+  if (nz.length === 1) { const [c, i] = nz[0]; return term(c, xp(i) + fnT(f, k)); }
+  return f === 'exp' ? T`${fnT(f, k)}\left(${polyTex(P)}\right)` : T`\left(${polyTex(P)}\right)${fnT(f, k)}`;
+}
+const paren = t => (t.startsWith('-') || / [+-] /.test(t)) ? T`\left(${t}\right)` : t;
+const lead = P => { for (let i = P.length - 1; i >= 0; i--) if (!P[i].isZero()) return P[i]; return new Q(0); };
+function tabular(P, f, k) {
+  const acc = { exp: [], sin: [], cos: [] }; let D = P, cur = { f, s: new Q(1) };
+  for (let i = 0; D.length; i++) { cur = AD(cur.f, cur.s, k); acc[cur.f] = addP(acc[cur.f], scale(D, cur.s.mul(i % 2 ? -1 : 1))); D = der(D); }
+  const tex = join([termPF(acc.exp, 'exp', k), termPF(acc.sin, 'sin', k), termPF(acc.cos, 'cos', k)]);
+  const ex = ['exp', 'sin', 'cos'].filter(g => acc[g].length).map(g => `(${polyEx(acc[g])})*${fnE(g, k)}`).join('+');
+  return { tex, ex };
+}
+const PARTS = {
+  pe() { return partsPoly('exp'); },
+  pt() { return partsPoly(pick(['sin', 'cos'])); },
+  ec() {
+    const a = rnd(1, 3), b = rnd(1, 3), isSin = Math.random() < 0.5, s = a * a + b * b;
+    const ea = `e^{${kxT(a)}}`, sb = T`\sen(${kxT(b)})`, cb = T`\cos(${kxT(b)})`;
+    const ia = new Q(1, a), ba = new Q(b, a), ba2 = new Q(b, a * a), b2a2 = new Q(b * b, a * a), ss = new Q(s, a * a);
+    const inner = isSin ? join([term(a, sb), term(-b, cb)]) : join([term(a, cb), term(b, sb)]);
+    const ans = T`\frac{${ea}\left(${inner}\right)}{${s}}`;
+    const I = isSin ? sb : cb, Other = isSin ? cb : sb;
+    const st = [
+      { t: 'Se aplica integración por partes (es una integral cíclica: aparecerá otra vez)', m: T`I=\int ${ea}${I}\,dx` },
+      { m: T`u=${I}\qquad dv=${ea}\,dx` },
+      { m: T`\Rightarrow du=${isSin ? '' : '-'}${b === 1 ? '' : b}${Other}\,dx\qquad v=${term(ia, ea)}` },
+      { t: 'Aplicamos la fórmula ∫u dv = uv − ∫v du', m: T`I=${term(ia, ea + I)}${isSin ? '-' : '+'}${cT(ba)}\int ${ea}${Other}\,dx\qquad(*)` },
+      { t: 'Se aplica de nuevo integración por partes a la nueva integral', m: T`u=${Other}\qquad dv=${ea}\,dx\;\Rightarrow\; du=${isSin ? '-' : ''}${b === 1 ? '' : b}${I}\,dx\qquad v=${term(ia, ea)}` },
+      { m: T`\int ${ea}${Other}\,dx=${term(ia, ea + Other)}${isSin ? '+' : '-'}${cT(ba)}\int ${ea}${I}\,dx=${term(ia, ea + Other)}${isSin ? '+' : '-'}${cT(ba)}I` },
+      { t: 'Se sustituye en (*): la integral original vuelve a aparecer', m: T`I=${term(ia, ea + I)}${isSin ? '-' : '+'}${cT(ba)}\left[${term(ia, ea + Other)}${isSin ? '+' : '-'}${cT(ba)}I\right]` },
+      { m: T`I=${join([term(ia, ea + I), term(isSin ? ba2.neg() : ba2, ea + Other)])}-${cT(b2a2)}I` },
+      { t: 'Se despeja I', m: T`I+${cT(b2a2)}I=${join([term(ia, ea + I), term(isSin ? ba2.neg() : ba2, ea + Other)])}\;\Rightarrow\;${cT(ss)}I=${join([term(ia, ea + I), term(isSin ? ba2.neg() : ba2, ea + Other)])}` },
+      { t: 'Se simplifica', m: T`I=${ans}+C` }];
+    return { kind: 'parts', tex: T`\int ${ea}${I}\,dx`, f: `exp(${a}*x)*${isSin ? 'sin' : 'cos'}(${b}*x)`,
+      F: isSin ? `exp(${a}*x)*(${a}*sin(${b}*x)-${b}*cos(${b}*x))/${s}` : `exp(${a}*x)*(${a}*cos(${b}*x)+${b}*sin(${b}*x))/${s}`,
+      ans, steps: st, hint: T`Exponencial por trigonométrica: aplica partes dos veces (por ejemplo \(u=${I}\), \(dv=${ea}\,dx\)). La integral original reaparece y se despeja.` };
+  },
+  pl() {
+    const n = rnd(1, 4), k = pick([1, 2, 3, 4, 6]), R1 = new Q(k, n + 1), R2 = new Q(k, (n + 1) * (n + 1));
+    const ans = join([term(R1, T`${xp(n + 1)}\ln(x)`), term(R2.neg(), xp(n + 1))]);
+    return { tex: T`\int ${kk(k)}${xp(n)}\ln(x)\,dx`, f: `${k}*x^${n}*log(x)`, F: `${R1.ex()}*x^${n + 1}*log(x)-${R2.ex()}*x^${n + 1}`, ans,
+      hint: T`Algebraica por logarítmica: toma \(u=\ln(x)\) y \(dv=${kk(k)}${xp(n)}\,dx\).`,
+      steps: [
+        { t: 'Se aplica integración por partes (el logaritmo va en u)', m: T`u=\ln(x)\qquad dv=${kk(k)}${xp(n)}\,dx` },
+        { m: T`\Rightarrow du=\frac{1}{x}\,dx\qquad v=${term(R1, xp(n + 1))}` },
+        { t: 'Aplicamos la fórmula ∫u dv = uv − ∫v du', m: T`=${term(R1, T`${xp(n + 1)}\ln(x)`)}-\int ${term(R1, xp(n + 1))}\cdot\frac{1}{x}\,dx` },
+        { t: 'Se simplifica la integral que quedó', m: T`=${term(R1, T`${xp(n + 1)}\ln(x)`)}-${cT(R1)}\int ${xp(n)}\,dx` },
+        { t: 'Se integra con la regla de la potencia', m: T`=${ans}+C` }] };
+  },
+  ps() {
+    const k = pick([1, 2, 3, 5]);
+    if (Math.random() < 0.55) {
+      const ans = join([term(k, T`x\tan(x)`), term(k, T`\ln|\cos(x)|`)]);
+      return { tex: T`\int ${kk(k)}x\sec^{2}(x)\,dx`, f: `${k}*x*sec(x)^2`, F: `${k}*(x*tan(x)+log(abs(cos(x))))`, ans, L: 0.2, R: 1.2,
+        hint: T`Toma \(u=${kk(k)}x\) y \(dv=\sec^{2}(x)\,dx\). Vas a necesitar \(\int\tan(x)\,dx\) del formulario.`,
+        steps: [
+          { t: 'Se aplica integración por partes', m: T`u=${kk(k)}x\qquad dv=\sec^{2}(x)\,dx` },
+          { m: T`\Rightarrow du=${kk(k)}\,dx\qquad v=\tan(x)` },
+          { t: 'Aplicamos la fórmula ∫u dv = uv − ∫v du', m: T`=${kk(k)}x\tan(x)-${kk(k)}\int\tan(x)\,dx` },
+          { t: T`Se usa \(\int\tan(x)\,dx=-\ln|\cos(x)|+C\)`, m: T`=${kk(k)}x\tan(x)-${kk(k)}\left[-\ln|\cos(x)|\right]+C=${ans}+C` }] };
+    }
+    const ans = join([term(k, T`x\sec(x)`), term(-k, T`\ln|\sec(x)+\tan(x)|`)]);
+    return { tex: T`\int ${kk(k)}x\sec(x)\tan(x)\,dx`, f: `${k}*x*sec(x)*tan(x)`, F: `${k}*(x*sec(x)-log(abs(sec(x)+tan(x))))`, ans, L: 0.2, R: 1.2,
+      hint: T`Toma \(u=${kk(k)}x\) y \(dv=\sec(x)\tan(x)\,dx\). Vas a necesitar \(\int\sec(x)\,dx\) del formulario.`,
+      steps: [
+        { t: 'Se aplica integración por partes', m: T`u=${kk(k)}x\qquad dv=\sec(x)\tan(x)\,dx` },
+        { m: T`\Rightarrow du=${kk(k)}\,dx\qquad v=\sec(x)` },
+        { t: 'Aplicamos la fórmula ∫u dv = uv − ∫v du', m: T`=${kk(k)}x\sec(x)-${kk(k)}\int\sec(x)\,dx` },
+        { t: T`Se usa \(\int\sec(x)\,dx=\ln|\sec(x)+\tan(x)|+C\)`, m: T`=${ans}+C` }] };
+  }
+};
+function partsPoly(f) {
+  const k = f === 'exp' ? pick([1, 2, 3, -1, -2]) : pick([1, 2, 3]);
+  const deg = Math.random() < 0.5 ? 1 : 2;
+  const P = deg === 1 ? QP([pick([0, 0, 1, -1, 2, -2, 3]), pick([1, 1, 2, 3])]) : QP([pick([0, 0, 1, -1, 2]), pick([0, 0, 1, -1]), 1]);
+  const fin = tabular(P, f, k), steps = [];
+  const v1 = AD(f, new Q(1), k), dP = der(P), q = scale(dP, v1.s), first = termPF(scale(P, v1.s), v1.f, k);
+  const vT = term(v1.s, fnT(v1.f, k));
+  steps.push({ t: 'Se aplica integración por partes (la parte algebraica va en u)', m: T`u=${polyTex(P)}\qquad dv=${fnT(f, k)}\,dx` });
+  steps.push({ m: T`\Rightarrow du=${polyTex(dP)}\,dx\qquad v=${vT}` });
+  steps.push({ t: 'Aplicamos la fórmula ∫u dv = uv − ∫v du', m: T`=${first}-\int ${paren(vT)}\cdot ${par(dP)}\,dx` });
+  if (deg === 1) {
+    const q0 = q[0], g2 = AD(v1.f, q0.neg(), k);
+    steps.push({ t: 'Se sacan las constantes', m: T`=${join([first, term(q0.neg(), T`\int ${fnT(v1.f, k)}\,dx`)])}` });
+    steps.push({ t: 'Se integra lo que quedó', m: T`=${join([first, term(g2.s, fnT(g2.f, k))])}+C` });
+  } else {
+    const neg = lead(q).n < 0, qd = neg ? scale(q, -1) : q, sg = neg ? '+' : '-';
+    steps.push({ t: 'Se simplifica la integral que quedó', m: T`=${first}${sg}\int ${termPF(qd, v1.f, k)}\,dx\qquad(*)` });
+    const v2 = AD(v1.f, new Q(1), k), qq = der(qd)[0], g3 = AD(v2.f, v2.s.mul(qq), k);
+    const v2T = term(v2.s, fnT(v2.f, k));
+    const Jtex = join([termPF(scale(qd, v2.s), v2.f, k), term(g3.s.neg(), fnT(g3.f, k))]);
+    steps.push({ t: 'Se aplica de nuevo integración por partes a esa integral', m: T`u=${polyTex(qd)}\qquad dv=${fnT(v1.f, k)}\,dx\;\Rightarrow\; du=${polyTex(der(qd))}\,dx\qquad v=${v2T}` });
+    steps.push({ m: T`\int ${termPF(qd, v1.f, k)}\,dx=${termPF(scale(qd, v2.s), v2.f, k)}-\int ${paren(term(v2.s.mul(qq), fnT(v2.f, k)))}\,dx=${Jtex}` });
+    steps.push({ t: 'Se sustituye en (*)', m: T`=${first}${sg}\left[${Jtex}\right]+C` });
+  }
+  steps.push({ t: 'Se simplifica', m: T`=${fin.tex}+C` });
+  const type = f === 'exp' ? 'exponencial' : 'trigonométrica';
+  return { kind: 'parts', tex: T`\int ${par(P)}${fnT(f, k)}\,dx`, f: `(${polyEx(P)})*${fnE(f, k)}`, F: fin.ex, ans: fin.tex, steps,
+    hint: T`Algebraica por ${type}: toma \(u=${polyTex(P)}\) y \(dv=${fnT(f, k)}\,dx\).${deg === 2 ? ' Tendrás que aplicar partes dos veces.' : ''}` };
+}
+
+/* ================= fracciones parciales ================= */
+const fac = r => r === 0 ? 'x' : T`\left(x${r > 0 ? '-' : '+'}${Math.abs(r)}\right)`;
+const facN = r => r === 0 ? 'x' : `x${r > 0 ? '-' : '+'}${Math.abs(r)}`;
+const facE = r => `(x-(${r}))`;
+const lnT = (A, r) => term(A, T`\ln|${facN(r)}|`);
+const intFr = (A, r) => term(A, T`\int\frac{1}{${facN(r)}}\,dx`);
+const PF = {
+  pf2() {
+    const [r1, r2] = shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4]).slice(0, 2).sort((a, b) => b - a);
+    const A = pick([-4, -3, -2, -1, 1, 2, 3, 4, 5]), B = pick([-4, -3, -2, -1, 1, 2, 3, 4, 5]);
+    const num = QP([-(A * r2 + B * r1), A + B]), den = mulP(QP([-r1, 1]), QP([-r2, 1]));
+    const ans = join([lnT(A, r1), lnT(B, r2)]);
+    return { kind: 'pf', tex: T`\int\frac{${polyTex(num)}}{${polyTex(den)}}\,dx`, f: `(${polyEx(num)})/(${polyEx(den)})`, F: `${A}*log(abs(${facE(r1)}))+${B}*log(abs(${facE(r2)}))`, ans,
+      L: Math.max(r1, r2) + 0.4, R: Math.max(r1, r2) + 1.4,
+      hint: T`Factoriza el denominador: \(${polyTex(den)}=${fac(r1)}${fac(r2)}\).`,
+      steps: [
+        { t: 'Se factoriza el denominador', m: T`${polyTex(den)}=${fac(r1)}${fac(r2)}` },
+        { t: 'Se aplica descomposición en fracciones parciales', m: T`\frac{${polyTex(num)}}{${fac(r1)}${fac(r2)}}=\frac{A}{${facN(r1)}}+\frac{B}{${facN(r2)}}` },
+        { t: T`Multiplicando ambos lados por \(${fac(r1)}${fac(r2)}\)`, m: T`${polyTex(num)}=A${fac(r2)}+B${fac(r1)}` },
+        { t: T`Se evalúa en las raíces del denominador`, m: T`x=${r1}:\quad ${A * (r1 - r2)}=A\cdot(${r1 - r2})\;\Rightarrow\; A=${A}` },
+        { m: T`x=${r2}:\quad ${B * (r2 - r1)}=B\cdot(${r2 - r1})\;\Rightarrow\; B=${B}` },
+        { t: 'Se reescribe la integral', m: T`=${join([intFr(A, r1), intFr(B, r2)])}` },
+        { m: T`=${ans}+C` }] };
+  },
+  pf3() {
+    const R = shuffle([-3, -2, -1, 0, 1, 2, 3]).slice(0, 3).sort((a, b) => b - a), [r1, r2, r3] = R;
+    const [A, B, Cc] = [0, 0, 0].map(() => pick([-3, -2, -1, 1, 2, 3, 4]));
+    const f1 = QP([-r1, 1]), f2 = QP([-r2, 1]), f3 = QP([-r3, 1]);
+    const num = addP(addP(scale(mulP(f2, f3), A), scale(mulP(f1, f3), B)), scale(mulP(f1, f2), Cc));
+    const den = mulP(mulP(f1, f2), f3), facs = fac(r1) + fac(r2) + fac(r3);
+    const ans = join([lnT(A, r1), lnT(B, r2), lnT(Cc, r3)]);
+    const ev = (r, a, b, c, X) => `${X}\cdot(${r - a})(${r - b})`;
+    return { kind: 'pf', tex: T`\int\frac{${polyTex(num)}}{${polyTex(den)}}\,dx`, f: `(${polyEx(num)})/(${polyEx(den)})`,
+      F: `${A}*log(abs(${facE(r1)}))+${B}*log(abs(${facE(r2)}))+${Cc}*log(abs(${facE(r3)}))`, ans, L: r1 + 0.4, R: r1 + 1.4,
+      hint: T`Factoriza el denominador: \(${polyTex(den)}=${facs}\). Son tres factores lineales distintos.`,
+      steps: [
+        { t: 'Se factoriza el denominador', m: T`${polyTex(den)}=${facs}` },
+        { t: 'Se aplica descomposición en fracciones parciales', m: T`\frac{${polyTex(num)}}{${facs}}=\frac{A}{${facN(r1)}}+\frac{B}{${facN(r2)}}+\frac{C}{${facN(r3)}}` },
+        { t: T`Multiplicando ambos lados por \(${facs}\)`, m: T`${polyTex(num)}=A${fac(r2)}${fac(r3)}+B${fac(r1)}${fac(r3)}+C${fac(r1)}${fac(r2)}` },
+        { t: 'Se evalúa en las raíces del denominador', m: T`x=${r1}:\quad ${A * (r1 - r2) * (r1 - r3)}=${ev(r1, r2, r3, 0, 'A')}\;\Rightarrow\; A=${A}` },
+        { m: T`x=${r2}:\quad ${B * (r2 - r1) * (r2 - r3)}=${ev(r2, r1, r3, 0, 'B')}\;\Rightarrow\; B=${B}` },
+        { m: T`x=${r3}:\quad ${Cc * (r3 - r1) * (r3 - r2)}=${ev(r3, r1, r2, 0, 'C')}\;\Rightarrow\; C=${Cc}` },
+        { t: 'Se reescribe la integral', m: T`=${join([intFr(A, r1), intFr(B, r2), intFr(Cc, r3)])}` },
+        { m: T`=${ans}+C` }] };
+  },
+  rep() {
+    const r = rnd(-3, 3), A = pick([-3, -2, -1, 1, 2, 3, 4]), B = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
+    const num = QP([B - A * r, A]), den = mulP(QP([-r, 1]), QP([-r, 1]));
+    const sq = r === 0 ? 'x^{2}' : T`${fac(r)}^{2}`;
+    const ans = join([lnT(A, r), term(-B, T`\frac{1}{${facN(r)}}`)]);
+    return { kind: 'pf', tex: T`\int\frac{${polyTex(num)}}{${polyTex(den)}}\,dx`, f: `(${polyEx(num)})/(${polyEx(den)})`, F: `${A}*log(abs(${facE(r)}))-${B}/${facE(r)}`, ans,
+      L: r + 0.4, R: r + 1.4,
+      hint: T`El denominador es un cuadrado perfecto: \(${polyTex(den)}=${sq}\). Usa \(\frac{A}{${facN(r)}}+\frac{B}{${sq}}\).`,
+      steps: [
+        { t: 'Se factoriza el denominador (factor lineal repetido)', m: T`${polyTex(den)}=${sq}` },
+        { t: 'Se aplica descomposición en fracciones parciales', m: T`\frac{${polyTex(num)}}{${sq}}=\frac{A}{${facN(r)}}+\frac{B}{${sq}}` },
+        { t: T`Multiplicando ambos lados por \(${sq}\)`, m: T`${polyTex(num)}=A${fac(r)}+B` },
+        { t: 'Se comparan coeficientes', m: T`\text{coeficiente de }x:\; A=${A}\qquad x=${r}:\; ${B}=B` },
+        { t: 'Se reescribe la integral', m: T`=${join([intFr(A, r), term(B, T`\int ${fac(r) === 'x' ? 'x' : fac(r)}^{-2}\,dx`)])}` },
+        { t: T`La segunda integral se resuelve con \(m=${facN(r)}\) y la regla de la potencia`, m: T`=${join([lnT(A, r), term(B, T`\frac{${fac(r) === 'x' ? 'x' : fac(r)}^{-1}}{-1}`)])}+C=${ans}+C` }] };
+  }
+};
+
+/* ================= intervalo de verificación ================= */
+const CANDS = [[0.35, 1.2], [1.4, 2.4], [2.6, 3.6], [-1.2, -0.35], [3.8, 4.8], [-2.4, -1.4], [5, 6], [-3.6, -2.6], [6.5, 7.5], [-6, -5]];
+function finalize(it) {
+  if (it.L == null) {
+    let L = 0.35, R = 1.2;
+    if (it.guard) {
+      const g = math.compile(it.guard);
+      for (const [a, b] of CANDS) {
+        let ok = true, s0 = null;
+        for (let i = 0; i <= 60; i++) { const v = g.evaluate({ x: a + (b - a) * i / 60 }); if (!isFinite(v) || Math.abs(v) < 0.05 || (s0 != null && Math.sign(v) !== s0)) { ok = false; break; } s0 = Math.sign(v); }
+        if (ok) { L = a; R = b; break; }
+      }
+    }
+    it.L = L; it.R = R;
+  }
+  it.cF = math.compile(it.F);
+  return it;
+}
+
+/* ================= lectura y verificación de la respuesta ================= */
+function fixPow(s) {
+  const re = /(sin|cos|tan|sec|csc|cot|log)\^\{?(-?[\d.\/]+)\}?\s*\(/;
+  let m, guard = 0;
+  while ((m = re.exec(s)) && guard++ < 20) {
+    const start = m.index, open = start + m[0].length - 1; let d = 0, j = open;
+    for (; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')') { d--; if (!d) break; } }
+    const arg = s.slice(open + 1, j);
+    s = s.slice(0, start) + `(${m[1]}(${arg}))^(${m[2]})` + s.slice(j + 1);
+  }
+  return s;
+}
+function bars(s) {
+  let out = '', stack = [];
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch !== '|') { out += ch; continue; }
+    const prev = out.replace(/\s+$/, '').slice(-1);
+    const opening = !stack.length || prev === '' || '+-*/^(,|'.includes(prev);
+    if (opening) { if (/[a-zA-Z]/.test(prev)) { out += '(abs('; stack.push('))'); } else { out += 'abs('; stack.push(')'); } }
+    else out += stack.pop();
+  }
+  return out + stack.reverse().join('');
+}
+function normalize(raw) {
+  let s = raw.replace(/[·×]/g, '*').replace(/√\s*([a-zA-Z0-9.]+)/g, 'sqrt($1)').replace(/√/g, 'sqrt').replace(/∛/g, 'cbrt').replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/÷/g, '/');
+  let hasC = false;
+  s = s.replace(/\s*\+\s*[cCkK]\s*$/, () => { hasC = true; return ''; });
+  if (/(^|[^a-zA-Z])C([^a-zA-Z]|$)/.test(s)) hasC = true;
+  s = s.replace(/ra[ií]z/gi, 'sqrt').replace(/arcsen|arcsin/gi, 'asin').replace(/arctan|arctg/gi, 'atan').replace(/arccos/gi, 'acos');
+  s = s.replace(/sen/gi, 'sin').replace(/\btg\b/g, 'tan').replace(/cosec/g, 'csc').replace(/ctg/g, 'cot');
+  s = s.replace(/log_\{?(\d+(?:\.\d+)?)\}?\s*\(/g, '(1/LN($1))*LN(');
+  s = s.replace(/ln/gi, 'LN').replace(/(^|[^a-zA-Z_])log\s*\(/g, '$1log10(').replace(/LN/g, 'log');
+  s = fixPow(s);
+  s = bars(s);
+  return { expr: s.trim(), hasC };
+}
+const FNS = new Set(['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'asin', 'acos', 'atan', 'log', 'log10', 'sqrt', 'cbrt', 'abs', 'exp', 'nthRoot']);
+function parseInput(raw) {
+  const n = normalize(raw);
+  if (!n.expr) return { err: 'empty' };
+  let node;
+  try { node = math.parse(n.expr); } catch (e) { return { err: 'syntax', n }; }
+  const fnames = new Set(node.filter(x => x.isFunctionNode).map(x => x.fn.name));
+  const bad = [...fnames].filter(f => !FNS.has(f));
+  const syms = node.filter(x => x.isSymbolNode).map(x => x.name).filter(s => !fnames.has(s) && !['x', 'e', 'pi', 'C'].includes(s));
+  return { node, n, badFn: bad, badSym: [...new Set(syms)] };
+}
+function toTexNode(node) {
+  return node.toTex({ parenthesis: 'auto', implicit: 'hide' })
+    .replace(/\\sin\^\{-1\}/g, '\\arcsen').replace(/\\tan\^\{-1\}/g, '\\arctan').replace(/\\sin/g, '\\sen')
+    .replace(/\\mathrm\{asin\}/g, '\\arcsen').replace(/\\mathrm\{atan\}/g, '\\arctan');
+}
+function evalNum(c, x) {
+  let v; try { v = c.evaluate({ x, C: 0 }); } catch (e) { return { bad: true }; }
+  if (typeof v === 'number') return { v };
+  if (v && v.isComplex) return { v: v.re, cx: Math.abs(v.im) > 1e-9 };
+  if (v && typeof v.valueOf === 'function' && typeof v.valueOf() === 'number') return { v: v.valueOf() };
+  return { bad: true };
+}
+function verify(it, raw) {
+  const p = parseInput(raw);
+  if (p.err === 'empty') return { state: 'empty' };
+  if (p.err === 'syntax') return { state: 'syntax' };
+  if (p.badFn.length) return { state: 'fn', fns: p.badFn };
+  if (p.badSym.length) return { state: 'var', syms: p.badSym };
+  const g = p.node.compile(), xs = [0, 0.15, 0.35, 0.55, 0.8, 1].map(t => it.L + (it.R - it.L) * t);
+  let cx = false; const Ds = [], Dt = [];
+  const g0 = evalNum(g, xs[0]), f0 = evalNum(it.cF, xs[0]);
+  if (g0.bad || !isFinite(g0.v)) return { state: 'nan' };
+  cx = cx || g0.cx;
+  for (const x of xs.slice(1)) {
+    const a = evalNum(g, x), b = evalNum(it.cF, x);
+    if (a.bad || !isFinite(a.v)) return { state: 'nan' };
+    cx = cx || a.cx;
+    Ds.push(a.v - g0.v); Dt.push(b.v - f0.v);
+  }
+  const same = Ds.every((d, i) => Math.abs(d - Dt[i]) <= 1e-6 * (1 + Math.abs(Dt[i])));
+  const absWarn = /log\(abs/.test(it.F) && !/abs/.test(p.n.expr);
+  if (same && cx) return { state: 'abs' };
+  if (same) return { state: 'ok', hasC: p.n.hasC, absWarn };
+  return { state: 'wrong' };
+}
+
+/* ================= MathJax ================= */
+function typeset(el) {
+  const go = () => {
+    if (window.MathJax && MathJax.typesetPromise) { try { MathJax.typesetClear && MathJax.typesetClear([el]); } catch (e) {} MathJax.typesetPromise([el]).catch(() => {}); }
+    else setTimeout(go, 200);
+  };
+  go();
+}
+
+/* ================= formulario y avance ================= */
+function renderFormulario(el) {
+  el.innerHTML = '<h4>Integrales del formulario</h4>' + FIDS.map(i => `<div>\\(${FORMS[i].lab}\\)</div>`).join('') +
+    '<h4>Reglas básicas</h4>' + RULES.map(r => `<div>\\(${r}\\)</div>`).join('');
+}
+function renderCoverage() {
+  const done = FIDS.filter(i => store.cov[i]).length;
+  $('#covtxt').textContent = `${done} de ${FIDS.length} fórmulas practicadas`;
+  $('#covfill').style.width = (done / FIDS.length * 100) + '%';
+  $('#cov').innerHTML = FIDS.map(i => `<div class="chip ${store.cov[i] ? 'done' : ''}"><span class="f">\\(${FORMS[i].lab.replace(/\+C$/, '')}\\)</span><span class="n">${store.cov[i] ? store.cov[i] + '×' : 'pendiente'}</span></div>`).join('');
+  typeset($('#cov'));
+  const h = store.quizzes || [];
+  $('#histblock').hidden = !h.length;
+  $('#hist').innerHTML = h.slice(-6).reverse().map(q => `<li><span>${q.date}</span><span>${q.pts} / ${q.max} pts · <b>nota ${q.nota}</b> · ${q.time}</span></li>`).join('');
+}
+
+/* ================= armado de pruebas ================= */
+const LETTERS = ['(a)', '(b)', '(c)', '(d)', '(e)'];
+const TITLES = { dir: 'Integrales directas (propiedades)', sub: 'Integración por sustitución', parts: 'Integración por partes', pf: 'Fracciones parciales' };
+function makeItem(kind, avoid, nOthers = 4) {
+  let it;
+  if (kind === 'dir') it = genDirect(nOthers, avoid);
+  else if (kind === 'sub') { const id = pickTemplate('sub', Object.keys(SUBS)); it = { kind: 'sub', tid: id, ...SUBS[id]() }; }
+  else if (kind === 'parts') { const id = pickTemplate('parts', Object.keys(PARTS)); it = { kind: 'parts', tid: id, ...PARTS[id]() }; }
+  else { const id = pickTemplate('pf', Object.keys(PF)); it = { kind: 'pf', tid: id, ...PF[id]() }; }
+  return finalize(it);
+}
+let Z = null, timerId = null;
+function startQuiz(mode) {
+  const avoid = new Set();
+  let items;
+  if (mode === 'quiz') {
+    items = [{ ...makeItem('dir', avoid), pts: 4 }, { ...makeItem('sub'), pts: 6 }, { ...makeItem('parts'), pts: 6 }];
+    if ($('#optpf').checked) items.push({ ...makeItem('pf'), pts: 0, optional: true });
+  } else {
+    items = [...Array(5)].map(() => ({ ...makeItem(mode, avoid, 3), pts: 1 }));
+  }
+  save();
+  items.forEach(it => Object.assign(it, { hintText: it.hint, tries: 0, hint: false, shown: false, correct: false, earned: 0 }));
+  Z = { mode, items, t0: Date.now(), done: false };
+  $('#qtitle').textContent = mode === 'quiz' ? 'Prueba corta de práctica' : `Práctica: ${TITLES[mode]}`;
+  renderQuiz();
+  show('quiz');
+  clearInterval(timerId);
+  timerId = setInterval(tick, 1000); tick();
+}
+const fmtTime = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function tick() { if (Z) $('#timer').textContent = fmtTime(Date.now() - Z.t0); }
+function show(id) { ['home', 'quiz', 'result'].forEach(s => $('#' + s).hidden = s !== id); window.scrollTo({ top: 0 }); }
+
+const KEYS = [['sen(', 'sen('], ['cos(', 'cos('], ['tan(', 'tan('], ['sec(', 'sec('], ['csc(', 'csc('], ['cot(', 'cot('], ['ln|', 'ln|'], ['|', '|'],
+  ['e^(', 'e^('], ['^', '^'], ['sqrt(', '√'], ['/', '/'], ['(', '('], [')', ')'], ['arctan(', 'arctan('], ['arcsen(', 'arcsen('], [' + C', '+ C']];
+function renderQuiz() {
+  const isQuiz = Z.mode === 'quiz';
+  $('#qlist').innerHTML = Z.items.map((it, i) => `
+    <article class="ex" id="ex${i}">
+      <div class="exhead"><span class="lt">${isQuiz ? (it.optional ? 'Opcional' : LETTERS[i]) : i + 1 + '.'}</span><h3>${TITLES[it.kind]}</h3>
+        <span class="pill" id="pill${i}">Sin responder</span>
+        <span class="pts">${isQuiz ? (it.optional ? 'sin puntos' : `${it.pts} puntos`) : ''}</span></div>
+      <div class="integral">\\[${it.tex}\\]</div>
+      <div class="answer">
+        <label for="in${i}">Tu resultado</label>
+        <input class="mathin" id="in${i}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: 2x^3 - 4ln|x| + 5cos(x) + C">
+        <div class="keys" data-i="${i}">${KEYS.map(([ins, lab]) => `<button type="button" data-ins="${ins}">${lab}</button>`).join('')}</div>
+        <div class="preview" id="pv${i}"></div>
+        <div class="acts">
+          <button class="btn small" data-act="verify" data-i="${i}">Verificar</button>
+          <button class="btn ghost small" data-act="hint" data-i="${i}">Pista</button>
+          <button class="btn ghost small" data-act="sol" data-i="${i}">Ver solución</button>
+        </div>
+        <div class="msg" id="msg${i}" aria-live="polite"></div>
+      </div>
+      <div class="solution" id="sol${i}" hidden></div>
+    </article>`).join('');
+  renderFormulario($('#fgridQuiz'));
+  typeset($('#quiz'));
+  updatePts();
+}
+function updatePts() {
+  const max = Z.items.reduce((a, it) => a + it.pts, 0), got = Z.items.reduce((a, it) => a + it.earned, 0);
+  $('#qpts').textContent = Z.mode === 'quiz' ? `${fmtP(got)} / ${max}` : `${Z.items.filter(i => i.correct).length} / ${Z.items.length} correctos`;
+}
+const fmtP = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+function factor(it) { return Math.max(0.5, 1 - 0.25 * it.tries) * (it.hint ? 0.75 : 1); }
+function setPill(i, cls, txt) { const p = $('#pill' + i); p.className = 'pill ' + cls; p.textContent = txt; }
+function msg(i, cls, html) { const m = $('#msg' + i); m.className = 'msg ' + cls; m.innerHTML = html; typeset(m); }
+function countCoverage(it) {
+  if (it.counted) return; it.counted = true;
+  if (it.kind === 'dir') { it.ids.forEach(id => store.cov[id] = (store.cov[id] || 0) + 1); save(); }
+}
+
+/* vista previa en vivo */
+const pvTimers = {};
+document.addEventListener('input', e => {
+  const inp = e.target.closest('.mathin'); if (!inp) return;
+  const i = inp.dataset.i;
+  clearTimeout(pvTimers[i]);
+  pvTimers[i] = setTimeout(() => {
+    const pv = $('#pv' + i), raw = inp.value;
+    if (!raw.trim()) { pv.innerHTML = ''; return; }
+    const p = parseInput(raw);
+    if (p.err) { pv.innerHTML = '<span class="pl">Vista previa</span>Todavía no puedo leer la expresión: revisa paréntesis y operaciones.'; return; }
+    pv.innerHTML = `<span class="pl">Vista previa</span>\\(${toTexNode(p.node)}${p.n.hasC ? '+C' : ''}\\)`;
+    typeset(pv);
+  }, 260);
+});
+$('#qlist').addEventListener('click', e => {
+  const key = e.target.closest('[data-ins]');
+  if (key) {
+    const i = key.parentElement.dataset.i, inp = $('#in' + i); if (inp.disabled) return;
+    const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s, ins = key.dataset.ins;
+    inp.value = inp.value.slice(0, s) + ins + inp.value.slice(en);
+    inp.focus(); inp.setSelectionRange(s + ins.length, s + ins.length);
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const i = +b.dataset.i, it = Z.items[i], act = b.dataset.act;
+  if (act === 'verify') return doVerify(i);
+  if (act === 'hint') {
+    if (!it.hint && !it.correct && !it.shown) it.hint = true;
+    $('#msg' + i).className = 'msg info';
+    $('#msg' + i).innerHTML = `<b class="t">Pista</b><span>${(it.correct || it.shown || Z.mode !== 'quiz' || it.optional) ? '' : '(Este ejercicio ahora vale 25 % menos.) '}${it.hintText}</span>`;
+    typeset($('#msg' + i));
+    return;
+  }
+  if (act === 'sol') {
+    if (!it.correct && !it.shown && !b.dataset.confirm && Z.mode === 'quiz' && !it.optional) {
+      b.dataset.confirm = '1'; b.textContent = 'Confirmar: ver solución (vale 0)'; b.classList.add('danger'); return;
+    }
+    showSolution(i);
+  }
+});
+document.addEventListener('keydown', e => { const inp = e.target.closest && e.target.closest('.mathin'); if (inp && e.key === 'Enter') { e.preventDefault(); doVerify(+inp.dataset.i); } });
+
+function doVerify(i) {
+  const it = Z.items[i], raw = $('#in' + i).value;
+  if (it.correct) return;
+  const r = verify(it, raw);
+  const isQ = Z.mode === 'quiz' && !it.optional;
+  if (r.state === 'empty') return msg(i, 'info', 'Escribe tu resultado en el recuadro.');
+  if (r.state === 'syntax') return msg(i, 'warn', '<b class="t">No pude leer la expresión</b><span>Revisa que los paréntesis estén completos y que las funciones lleven paréntesis, por ejemplo <code>sen(2x)</code>. No se contó como intento.</span>');
+  if (r.state === 'fn') return msg(i, 'warn', `<b class="t">Función desconocida: ${r.fns.join(', ')}</b><span>Usa sen, cos, tan, sec, csc, cot, ln, e^( ), sqrt, arctan o arcsen. No se contó como intento.</span>`);
+  if (r.state === 'var' && r.syms.some(s => FNS.has(s))) return msg(i, 'warn', '<b class="t">Falta un paréntesis</b><span>Las funciones se escriben con paréntesis: <code>cos(x)</code>, <code>ln|cos(x)|</code>, <code>sen(2x)</code>. No se contó como intento.</span>');
+  if (r.state === 'var') return msg(i, 'warn', `<b class="t">Aparece ${r.syms.join(', ')} en tu resultado</b><span>${r.syms.includes('m') || r.syms.includes('u') ? 'Recuerda volver a la variable original: el resultado final va en términos de x. ' : 'El resultado solo puede tener la variable x y la constante C. '}No se contó como intento.</span>`);
+  if (r.state === 'nan') return msg(i, 'warn', '<b class="t">Tu expresión no se puede evaluar</b><span>Puede haber una división entre cero o una raíz de un número negativo. Revisa la escritura. No se contó como intento.</span>');
+  if (r.state === 'abs') return msg(i, 'warn', '<b class="t">Casi: falta el valor absoluto</b><span>Tu resultado coincide salvo por el logaritmo: escríbelo como <code>ln|...|</code>. No se contó como intento.</span>');
+  if (r.state === 'ok') {
+    it.correct = true; it.earned = isQ ? it.pts * factor(it) : it.pts;
+    countCoverage(it);
+    const notes = [];
+    if (!r.hasC) notes.push('Te faltó escribir <b>+ C</b>. En la prueba real eso puede costar puntos.');
+    if (r.absWarn) notes.push('Recuerda escribir el valor absoluto en los logaritmos: <code>ln|x|</code>.');
+    msg(i, 'ok', `<b class="t">¡Correcto!${isQ ? ` +${fmtP(it.earned)} de ${it.pts} puntos` : ''}</b>${notes.map(n => `<span>${n}</span>`).join('')}<span>Puedes comparar tu procedimiento con la solución.</span>`);
+    setPill(i, 'ok', 'Correcto'); $('#ex' + i).classList.add('ok');
+    $('#in' + i).disabled = true; $(`[data-act="verify"][data-i="${i}"]`).disabled = true;
+    const sb = $(`[data-act="sol"][data-i="${i}"]`); sb.textContent = 'Ver solución'; sb.classList.remove('danger');
+  } else {
+    it.tries++;
+    msg(i, 'bad', `<b class="t">No coincide con la respuesta correcta</b><span>${isQ ? `Intento fallido ${it.tries}. Si aciertas ahora, el ejercicio vale ${Math.round(factor(it) * 100)} % de sus puntos. ` : ''}Revisa signos, coeficientes y que hayas aplicado bien cada fórmula. La vista previa muestra cómo se leyó tu expresión.</span>`);
+    setPill(i, 'bad', `${it.tries} ${it.tries === 1 ? 'intento fallido' : 'intentos fallidos'}`);
+  }
+  updatePts();
+}
+function showSolution(i) {
+  const it = Z.items[i], box = $('#sol' + i);
+  if (!it.correct && !it.shown) { it.shown = true; setPill(i, 'warn', 'Solución vista'); $(`[data-act="verify"][data-i="${i}"]`).disabled = true; $('#in' + i).disabled = true; countCoverage(it); }
+  const sb = $(`[data-act="sol"][data-i="${i}"]`); sb.disabled = true; sb.classList.remove('danger'); sb.textContent = 'Solución abajo';
+  box.hidden = false;
+  box.innerHTML = '<h4>Solución paso a paso</h4>' + `<div class="sm">\\[${it.tex}\\]</div>` +
+    it.steps.map(s => (s.t ? `<p class="st">${s.t}</p>` : '') + (s.m ? `<div class="sm">\\[${s.m}\\]</div>` : '')).join('') +
+    `<div class="final">\\[\\therefore\\;${it.kind === 'dir' ? '\\int\\left(\\cdots\\right)dx' : it.tex}=${it.ans}+C\\]</div>`;
+  typeset(box);
+  updatePts();
+}
+function finish() {
+  clearInterval(timerId);
+  const el = Date.now() - Z.t0, isQ = Z.mode === 'quiz';
+  Z.items.forEach(countCoverage);
+  const graded = Z.items.filter(it => !it.optional), max = graded.reduce((a, it) => a + it.pts, 0), got = graded.reduce((a, it) => a + it.earned, 0);
+  const nota = isQ ? Math.round(got / max * 100) : Math.round(Z.items.filter(i => i.correct).length / Z.items.length * 100);
+  if (isQ) { store.quizzes.push({ date: new Date().toLocaleString('es-CR', { dateStyle: 'short', timeStyle: 'short' }), pts: fmtP(got), max, nota, time: fmtTime(el) }); if (store.quizzes.length > 30) store.quizzes.shift(); }
+  save();
+  const status = it => it.correct ? (it.tries || it.hint ? 'Correcto con descuento' : 'Correcto') : it.shown ? 'Solución vista' : it.tries ? 'Incorrecto' : 'Sin responder';
+  const msgTxt = nota >= 90 ? 'Excelente. Estás listo para la prueba.' : nota >= 70 ? 'Buen trabajo. Repasa las soluciones de los ejercicios donde perdiste puntos.' : 'Todavía hay temas por reforzar. Usa la práctica por tema en los que más te costaron.';
+  $('#resbox').innerHTML = `<span class="eyebrow">${isQ ? 'Prueba corta de práctica' : 'Práctica: ' + TITLES[Z.mode]} · ${fmtTime(el)}</span>
+    <div class="big">${isQ ? `Nota ${nota}` : `${Z.items.filter(i => i.correct).length} / ${Z.items.length}`}</div>
+    <p>${isQ ? `${fmtP(got)} de ${max} puntos. ` : ''}${msgTxt}</p>
+    <div class="twrap"><table class="rtable"><thead><tr><th>Ejercicio</th><th>Estado</th><th>${isQ ? 'Puntos' : ''}</th></tr></thead><tbody>
+    ${Z.items.map((it, i) => `<tr><td>${isQ ? (it.optional ? 'Opcional' : LETTERS[i]) : i + 1 + '.'} ${TITLES[it.kind]}</td><td>${status(it)}</td><td>${isQ ? (it.optional ? '—' : `${fmtP(it.earned)} / ${it.pts}`) : ''}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="again">${isQ ? 'Nueva prueba (ejercicios diferentes)' : 'Otros 5 ejercicios'}</button>
+      <button class="btn ghost" id="review">Volver a ver los ejercicios</button>
+      <button class="btn ghost" id="home">Ir al inicio</button></div>`;
+  $('#again').onclick = () => startQuiz(Z.mode);
+  $('#review').onclick = () => { show('quiz'); };
+  $('#home').onclick = goHome;
+  show('result');
+}
+function goHome() { clearInterval(timerId); renderCoverage(); show('home'); }
+$('#finish').onclick = finish; $('#finish2').onclick = finish;
+$('#quitQuiz').onclick = goHome;
+$('#startQuiz').onclick = () => startQuiz('quiz');
+document.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => startQuiz(b.dataset.topic));
+
+renderFormulario($('#fgridHome'));
+renderCoverage();
+typeset($('#home'));
+</script>
+
+</body></html>
